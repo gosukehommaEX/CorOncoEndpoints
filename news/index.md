@@ -1,5 +1,18 @@
 # Changelog
 
+## CorOncoEndpoints (development version)
+
+- The data that
+  [`rOncoEndpoints()`](https://gosukehommaEX.github.io/CorOncoEndpoints/reference/rOncoEndpoints.md)
+  generates for a given `seed` depend on the version of the ‘dqrng’
+  package: versions after 0.4.1 generate other normal and exponential
+  random numbers. The distribution of the data is the same. To get the
+  same data as before, use ‘dqrng’ 0.4.1.
+- The tests that compare with stored outputs of version 0.2.0 are
+  skipped with versions of ‘dqrng’ after 0.4.1.
+- `inst/paper/README.md` gives the version of ‘dqrng’ that was used for
+  the results of the article.
+
 ## CorOncoEndpoints 0.3.0
 
 ### Breaking changes
