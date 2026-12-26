@@ -80,6 +80,9 @@ test_that("observed responses with generated data", {
 
 test_that("outputs of version 0.2.0 are reproduced", {
   skip_on_cran()
+  # the stored outputs were computed with dqrng 0.4.1; later versions of dqrng
+  # generate other random numbers
+  skip_if(packageVersion("dqrng") > "0.4.1", "dqrng generates other random numbers")
   ref <- reg_reference()$cutoff
   reg_compare(reg_cutoff(), ref[!grepl("^event_time", names(ref))], label = "cutoff")
 })

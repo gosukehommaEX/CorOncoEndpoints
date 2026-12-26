@@ -25,6 +25,9 @@ test_that("events censored by the censoring of PFS are not counted", {
 
 test_that("outputs of version 0.2.0 are reproduced", {
   skip_on_cran()
+  # the stored outputs were computed with dqrng 0.4.1; later versions of dqrng
+  # generate other random numbers
+  skip_if(packageVersion("dqrng") > "0.4.1", "dqrng generates other random numbers")
   ref <- reg_reference()$cutoff
   cur <- reg_cutoff()
   reg_compare(cur[c("event_time_pfs", "event_time_os")],

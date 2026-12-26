@@ -202,6 +202,9 @@ test_that("streams give reproducible and different random numbers", {
 
 test_that("outputs of version 0.2.0 are reproduced", {
   skip_on_cran()
+  # the stored outputs were computed with dqrng 0.4.1; later versions of dqrng
+  # generate other random numbers
+  skip_if(packageVersion("dqrng") > "0.4.1", "dqrng generates other random numbers")
   ref <- reg_reference()$generate
   reg_compare(reg_generate(), ref, label = "generate")
   # the comparison detects a change: another seed gives other data

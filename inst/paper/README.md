@@ -22,6 +22,22 @@ excluded from the package build (`.Rbuildignore`).
 survival, BuyseTest (validation); ggplot2 (>= 3.5.0) and patchwork (figures).
 These are not listed in DESCRIPTION.
 
+## Version of dqrng
+
+All simulated results of the article were computed with dqrng 0.4.1. Later
+versions of dqrng generate other random numbers for the same seed, and the
+simulated results then differ by Monte Carlo error. To get the same numbers,
+install dqrng 0.4.1 first and then the version of CorOncoEndpoints that the
+article cites:
+
+```r
+# install.packages("remotes")
+remotes::install_version("dqrng", version = "0.4.1",
+                         repos = "https://cloud.r-project.org")
+remotes::install_github("gosukehommaEX/CorOncoEndpoints@v0.3.0", upgrade = "never")
+packageVersion("dqrng")  # 0.4.1
+```
+
 ## Order of execution
 
 Open `CorOncoEndpoints.Rproj` (working directory = package root), then run:
@@ -73,7 +89,8 @@ scripts.
 
 ## Seeds
 
-`rOncoEndpoints()` uses the dqrng generator; `set.seed()` has no effect. Each
+`rOncoEndpoints()` uses the dqrng generator (see "Version of dqrng");
+`set.seed()` has no effect. Each
 batch of 1,000 trials uses the seed 10^6 x (script number) + 10^3 x (scenario
 number) + (batch number) (`functions/seed_of.R`); the expansion part of the
 2-in-1 trials adds 500,000. In `inst/validation/validate_generator.R`, batch b
